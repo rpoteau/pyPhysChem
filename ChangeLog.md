@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## **2026.11.30 [2.7.0]-[2.7.2]** "PINN"
+## **2026.11.30 [2.7.0]-[2.7.3]** "PINN"
 
 ### Added
 - **`ML-PINN.ipynb`**: new notebook on **Physics-Informed Neural Networks**, applied to the consecutive first-order reaction A → B → C
@@ -16,6 +16,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - training histories (loss, residuals, convergence of $k_1$ and $k_2$), showing Adam's overshooting spikes with a constant learning rate and their removal with a decaying one, and the network fitting the noise at the expense of the physics
     - appendix deriving the integrated rate laws with SymPy, including the $k_1 = k_2$ case
     - an honest assessment of what PINNs bring: on this toy problem, classical ODE solvers and least-squares fits do better; the approach pays off for PDEs, sparse or indirect data, and partially unknown physics, with selected applications in electrochemistry, transport and batteries
+
+- **`ML-PINN.ipynb`**: exercises added
+    - after the `GradientTape` demonstration: an exercise computing the residual of $dy/dt = -2y$, then the second and third derivatives of its solution with nested tapes, as in the training function of the PINN. Solution in `SolutionsToExercises/ML/PINN_GradientTape_residual.py`
+    - the *Play with the current model* application turned into an exercise, its references to sections fixed (`[B.3]`, `[B.5]`) and aligned with the current variable names (`n_data`, `noise_std`, `lambda_data`)
+    - solution to question 2 (`PINN_least_squares_fit.py`): least-squares fit of the integrated rate laws with `curve_fit`, for decreasing data quality, with error bars from the covariance matrix
+    - solution to question 4 (`PINN_reversible_step.py`): A ⇌ B → C, the three rate constants recovered at once, with reproducible simulated data, progress printed every 500 epochs, and a comparison with a classical fit on the same data. Both methods agree; the strong correlation between $k_1$ and $k_{-1}$ (about +0.88) explains why these two constants are the least well determined
 
 ### Changed
 - in the **`add_labels`** script:
