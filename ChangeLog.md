@@ -6,6 +6,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## **2026.11.30 [2.7.0]** "PINN"
+
+### Added
+- **`ML-PINN.ipynb`**: new notebook on **Physics-Informed Neural Networks**, applied to the consecutive first-order reaction A → B → C
+    - prerequisites section: loss function, Jacobian vs gradient, backpropagation as a special case of automatic differentiation, with a hands-on `tf.GradientTape` demonstration
+    - forward problem: the network is trained on the differential rate laws alone, with no concentration data; initial conditions built into the architecture (hard constraint). Results checked against the integrated rate laws, the mass balance (never imposed) and the time of maximum [B]
+    - inverse problem: $k_1$ and $k_2$ recovered from 8 noisy measurements, the rate constants being trained as ordinary variables alongside the weights
+    - training histories (loss, residuals, convergence of $k_1$ and $k_2$), showing Adam's overshooting spikes with a constant learning rate and their removal with a decaying one, and the network fitting the noise at the expense of the physics
+    - appendix deriving the integrated rate laws with SymPy, including the $k_1 = k_2$ case
+    - an honest assessment of what PINNs bring: on this toy problem, classical ODE solvers and least-squares fits do better; the approach pays off for PDEs, sparse or indirect data, and partially unknown physics, with selected applications in electrochemistry, transport and batteries
+
 ## **2026.11.24 [2.6.9] "HW3"
 
 - **`ML-TCCM-HW3.ipynb`** made available (for the TCCM Aspet 2026 school)
