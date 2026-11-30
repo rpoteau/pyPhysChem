@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## **2026.11.30 [2.7.0]** "PINN"
+## **2026.11.30 [2.7.0], [2.7.1]** "PINN"
 
 ### Added
 - **`ML-PINN.ipynb`**: new notebook on **Physics-Informed Neural Networks**, applied to the consecutive first-order reaction A → B → C
@@ -16,6 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - training histories (loss, residuals, convergence of $k_1$ and $k_2$), showing Adam's overshooting spikes with a constant learning rate and their removal with a decaying one, and the network fitting the noise at the expense of the physics
     - appendix deriving the integrated rate laws with SymPy, including the $k_1 = k_2$ case
     - an honest assessment of what PINNs bring: on this toy problem, classical ODE solvers and least-squares fits do better; the approach pays off for PDEs, sparse or indirect data, and partially unknown physics, with selected applications in electrochemistry, transport and batteries
+### Changed
+- in the **`add_labels`** script:
+    - the label of the `intro` / `introE` boxes renamed from *📖 Introduction* to **📖 En bref** / **📖 In a nutshell**: these boxes hold context, descriptions or course reminders as often as actual introductions
+    - new `LEGACY` dictionary listing former label texts, which are recognised and replaced by the current label — renaming a label therefore no longer leaves the old one behind in boxes that were already labelled
+    - applied to `ML-10algorithms-AppliedToChemistry.ipynb`, `PPCL.ipynb`, `ML-2DCNN.ipynb`, `ML-Integrity_Ethics_Fairness.ipynb`, `ML-Glossary.ipynb`, `MolecularRepresentations.ipynb`, `DS4B-CO2_solubility-ANN.ipynb`, `DS4B-BasicsOfANN.ipynb`, `ML-TCCM-Aspet2026.ipynb` and `ML-PINN.ipynb`
 
 ## **2026.11.24 [2.6.9] "HW3"
 

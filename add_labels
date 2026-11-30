@@ -11,6 +11,8 @@ For each <div ...> whose class is in LABELS:
   - if the exact current label is already there, nothing changes.
 A blank line always separates the opening <div> from the label.
 Other attributes (style=, id=...) and multiple classes are handled.
+  - a former label listed in LEGACY (e.g. after a label was renamed) is also
+    REPLACED by the current version, instead of being left in place;
 
 Also numbers section headings (## to ######) with a [A], [A.1], [A.1.1],
 [A.1.1.a], [A.1.1.a.i] scheme (uppercase letter, numeric, numeric, lowercase
@@ -45,14 +47,20 @@ LABELS = {
     "app": '<table width="100%" cellpadding="6"><tr><td bgcolor="#d8edf4"><span style="color:#0D47A1">🚀 <b>Application</b></span></td></tr></table>',
     "solE": '<table width="100%" cellpadding="6"><tr><td bgcolor="#ddf4db"><span style="color:#1B5E20">🔑 <b>Answer</b></span></td></tr></table>',
     "sol": '<table width="100%" cellpadding="6"><tr><td bgcolor="#ddf4db"><span style="color:#1B5E20">🔑 <b>Réponse</b></span></td></tr></table>',
-    "intro": '<table width="100%" cellpadding="6"><tr><td bgcolor="#e6e6e6"><span style="color:#000000">📖 <b>Introduction</b></span></td></tr></table>',
-    "introE": '<table width="100%" cellpadding="6"><tr><td bgcolor="#e6e6e6"><span style="color:#000000">📖 <b>Introduction</b></span></td></tr></table>',
+    "intro": '<table width="100%" cellpadding="6"><tr><td bgcolor="#e6e6e6"><span style="color:#000000">📖 <b>En bref</b></span></td></tr></table>',
+    "introE": '<table width="100%" cellpadding="6"><tr><td bgcolor="#e6e6e6"><span style="color:#000000">📖 <b>In a nutshell</b></span></td></tr></table>',
 }
 
 # Exercise classes: numbered, so the label is a template, built at runtime.
 EX_TEMPLATES = {
     "exE": '<table width="100%" cellpadding="6"><tr><td bgcolor="#d8edf4"><span style="color:#0D47A1">📝 <b>Exercise {num}</b></span></td></tr></table>',
     "ex":  '<table width="100%" cellpadding="6"><tr><td bgcolor="#d8edf4"><span style="color:#0D47A1">📝 <b>Exercice {num}</b></span></td></tr></table>',
+}
+# Former label texts, recognised and replaced by the current label, so that
+# renaming a label does not leave the old one behind in already-labelled boxes.
+LEGACY = {
+    "intro":  ["📖 Introduction"],
+    "introE": ["📖 Introduction"],
 }
 # Matches an existing exercise label (either language, any bracketed number),
 # so it can be stripped before the fresh one is inserted.
@@ -250,8 +258,10 @@ def process(nbpath, outpath):
             want = bare(label)
             tag = open_tag(cls)
 
+            olds = {want} | set(LEGACY.get(cls, []))
+
             def update_sub(m):
-                if bare(m.group(2)) == want and m.group(2) != label:
+                if bare(m.group(2)) in olds and m.group(2) != label:
                     updated[cls] += 1
                     opening = m.group(1).rstrip("\n")
                     return opening + "\n\n" + label
