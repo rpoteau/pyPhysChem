@@ -6,6 +6,53 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## **2026.12.14 [2.9.0]** "Autoencoders"
+
+### Added
+- **`ML-Autoencoders-VAE-LLM.ipynb`** (replaces `ML-Autoencoders.ipynb`):
+    - short "in a nutshell" markdown introductions added for several sections:
+      visualizing reconstructions ([D.2.6]), t-SNE of the latent space ([D.2.7]),
+      the model/data reload shortcut cell, and the `Sampling`/`KLDivergenceLayer`
+      VAE custom layers
+    - `[D.4]` (SMILES VAE): `Sampling` and `KLDivergenceLayer` redefined locally,
+      so this section can be run without first running the Fashion-MNIST
+      section; `KLDivergenceLayer` generalized to take a `norm_dim` constructor
+      argument instead of hard-coding the Fashion-MNIST image dimensions,
+      allowing reuse with `SMILESxtr.tokenSize[0] * SMILESxtr.tokenSize[1]`
+    - `[D.4.2]` "Remarque" extended to describe two distinct failure modes of
+      the SMILES decoder: posterior collapse (one repeated degenerate skeleton)
+      and scattered syntactic invalidity (unmatched parentheses/ring-closure
+      digits), the latter attributed to the decoder having no mechanism to
+      enforce SMILES' global syntactic constraints
+    - `[F.1.1]` (attention visualization): the 4-head overview plot now
+      restricts the heatmaps to the real, unpadded token sequence (`pad_id`,
+      `real_len`), matching the single-head zoom; added a markdown commentary
+      on the per-head specialization observed on a sample molecule (ring-block
+      attention, backbone/tail focus, diffuse/no specialization, softer
+      ring-block variant)
+    - **new `[F]` section**: peeking at a real pretrained LLM (distilgpt2) —
+      tokenization, hidden states, and multi-head self-attention, for
+      comparison with the SMILES autoencoder's own attention; uses
+      `AutoModel`/PyTorch (`transformers` 5.x has dropped its TensorFlow
+      model classes entirely)
+
+### Changed
+- `ML-Autoencoders.ipynb` renamed/replaced by **`ML-Autoencoders-VAE-LLM.ipynb`**
+
+### Fixed
+- **`ML-Autoencoders-VAE-LLM.ipynb`**: several missing-import and
+  copy/paste errors across `[D.2]`-`[D.4]` (`normalizeImage2`, `Chem`,
+  `random`, `head_to_show`, a `tsne.fit_transform` call accidentally split
+  across two lines)
+
+### Changed
+- reproducibility: identified three unseeded randomness sources
+  (`tokenization.__init__`'s molecule subsampling, the train/valid split,
+  and `tf.random.set_seed` not covering NumPy/Python's `random`); proposed
+  fixes — a `random_state` parameter on `tokenization.__init__`, `random_state=42`
+  on the split, and `tf.keras.utils.set_random_seed(42)` in place of
+  `tf.random.set_seed(42)` throughout
+
 ## **2026.12.14 [2.8.0]** "Hidden physics"
 
 ### Added
