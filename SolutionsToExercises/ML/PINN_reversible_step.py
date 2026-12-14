@@ -7,9 +7,8 @@ k1_rev, km1_rev, k2_rev = 1.0, 0.5, 0.3        # s-1, true values, hidden from t
 
 def rate_laws_rev(t, c):
     CA, CB, CC = c
-    return [-k1_rev * CA + km1_rev * CB,
-            k1_rev * CA - km1_rev * CB - k2_rev * CB,
-            k2_rev * CB]
+    r1, rm1, r2 = k1_rev * CA, km1_rev * CB, k2_rev * CB     # rates of the three steps
+    return [-r1 + rm1, r1 - rm1 - r2, r2]                    # balances of A, B, C
 
 # no simple integrated rate laws to type in here: the reference is computed numerically
 t_obs_rev = np.linspace(0.5, 8.0, n_data)
@@ -41,11 +40,13 @@ def train_step_rev():
             c = model_rev(t_collocation)
         dcdt = inner.batch_jacobian(c, t_collocation)[:, :, 0]
         CA, CB = c[:, 0], c[:, 1]
+        # rates of the three steps (law of mass action), as in §B.1
+        r1, rm1, r2 = k1 * CA, km1 * CB, k2 * CB
         # the only change with respect to train_step_inverse: the reverse step
-        # adds +km1*[B] to d[A]/dt and -km1*[B] to d[B]/dt
-        physics_loss = tf.reduce_mean((dcdt[:, 0] + k1 * CA - km1 * CB) ** 2
-                                      + (dcdt[:, 1] - k1 * CA + km1 * CB + k2 * CB) ** 2
-                                      + (dcdt[:, 2] - k2 * CB) ** 2)
+        # adds +r_-1 to d[A]/dt and -r_-1 to d[B]/dt
+        physics_loss = tf.reduce_mean((dcdt[:, 0] + r1 - rm1) ** 2       # d[A]/dt = -r1 + r_-1
+                                      + (dcdt[:, 1] - r1 + rm1 + r2) ** 2  # d[B]/dt = r1 - r_-1 - r2
+                                      + (dcdt[:, 2] - r2) ** 2)            # d[C]/dt = r2
         data_loss = tf.reduce_mean((model_rev(t_obs_rev_tf) - c_obs_rev_tf) ** 2)
         loss = physics_loss + lambda_data * data_loss
     optimizer_rev.apply_gradients(zip(outer.gradient(loss, parameters_rev), parameters_rev))

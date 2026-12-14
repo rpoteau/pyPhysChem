@@ -6,6 +6,59 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## **2026.12.14 [2.8.0]** "Hidden physics"
+
+### Added
+- **`ML-PINN.ipynb`**: new section **C.2, *Hidden physics***: the second step of
+  A → B → C follows a Michaelis-Menten law, unknown to the model
+    - C.2.1: simulated experiment; the concentration profiles look like those of
+      two first-order steps
+    - C.2.2: classical first-order fit, judged without knowing the noise ($R^2$,
+      Durbin-Watson statistic with a permutation test) and with the known noise
+      (reduced $\chi^2$)
+    - C.2.3: PINN with a second network for the unknown rate,
+      $\hat{r}_2([\mathrm{B}]) = [\mathrm{B}] \times \hat{k}_2^\mathrm{app}([\mathrm{B}])$,
+      positivity and $\hat{r}_2(0) = 0$ built into the architecture; the apparent
+      rate constant followed at two probe concentrations during training
+    - C.2.4: the learned rate law, diagnosed without any reference law (is the
+      apparent rate constant constant?), then compared with Michaelis-Menten; plot
+      limited to the measured range of [B], extrapolation shaded
+    - Exercise C.1: precision of the learned rate law versus noise and sampling,
+      over several noise realizations; solution in
+      `SolutionsToExercises/ML/PINN_hidden_physics_precision.py`
+    - C.2.5: the usual path of kinetic fitting: Michaelis-Menten fit, AIC
+      comparison with the first-order model; sensitivity curves; Fisher
+      information and predicted precision of planned experiments, with a noise
+      estimated from the residuals and proportional to $[\mathrm{A}]_0$; check
+      with a simulated new experiment and a weighted joint fit; parametric
+      bootstrap
+- **`ML-PINN.ipynb`**: appendix D.2, derivation of the Michaelis-Menten law with
+  SymPy, from the elementary steps and the quasi-steady-state approximation
+- **`ML-PINN.ipynb`**: references on nonlinear pharmacokinetics (Ludden, Holford,
+  Jun et al.) and on the Akaike information criterion
+
+### Changed
+- **`ML-PINN.ipynb`**:
+    - A.1: why the data are simulated; three situations instead of two (forward,
+      inverse, hidden physics); the forward problem presented as solving
+      differential equations without integrating them
+    - kinetics written in three stages throughout, in text and code: rates of the
+      elementary steps, balances of the species, differential rate laws
+    - part B restructured: B.3.1 *Training*, with what the loss curve tells and
+      does not tell, and B.3.2 *How good is it?* (former B.4); the implementation
+      of the inverse problem split into steps
+    - concentrations written in mol.L$^{-1}$
+- all notebooks listed in [2.7.0]: the former `add_labels` script is replaced by
+  the **`add_labels_styles`** command, now distributed with **pyphyschemtools**
+  (≥ 0.13.0), which
+    - frames every box (thin coloured band, pale background), header and content
+      in a single table, so that the boxes look the same in Jupyter and in
+      Google Colab; new `empty` style, a frame without header
+    - numbers sections as `B.3.2.` instead of `[B.3.2]`, which could be confused
+      with concentrations; cross-references now written §B.3.2
+- `PINN_reversible_step.py`: rates of the three steps named explicitly, as in
+  the notebook
+
 ## **2026.11.30 [2.7.0]-[2.7.3]** "PINN"
 
 ### Added
