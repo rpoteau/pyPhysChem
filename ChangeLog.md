@@ -6,6 +6,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## **2026.12.17 [2.9.1]** "TB.ipynb (Brillouin zone & Monkhorst-Pack mesh)"
+
+### Added
+- **`TB.ipynb`**: new "Brillouin zone (BZ)" subsections for both worked lattices, built on `pyphyschemtools.TB`'s new `plot_kmesh` (≥ 0.13.1):
+    - **§E.2** (2D square lattice): "Special k-points" (Γ, X, M, plotted on the band path) and "Monkhorst-Pack mesh of k-points" (`plot_kmesh(SQL, nmesh_k=(9, 9), ...)`), visualizing how the DOS mesh samples the square BZ.
+    - **§F.2** (graphene): the honeycomb lattice's hexagonal BZ (`Glattice.plot_brillouin_zone()`), the Γ-K-M-Γ path drawn on it, and the Monkhorst-Pack mesh (`plot_kmesh(Glattice, nmesh_k=(6, 6), ...)`).
+    - **New Exercise F.1** (DOS plot): plotting graphene's DOS at *T* = 1000 K over the full π-bandwidth and zoomed with `E_window=(-0.5, 0.5)` around the Dirac point. `plot_kdosMP`, by taking the number of electrons in the unitcell as an argument, lets students reason through why graphene is a zero-gap semiconductor and why the thermal (Fermi-Dirac) occupation straddling the vanishing DOS at the Dirac point stays weak. Solution in `SolutionsToExercises/TB/DOS_graphene.py`.
+    - **§F.5** (visualizing the Bloch wavefunctions): `plot_bloch_wavefunctions_stack()` applied to graphene's two π bands at the three special *k*-points (Γ, M, K) of the Γ-K-M-Γ path, with commentary on the bonding/antibonding character read off the lobe-sign pattern on the honeycomb network — fully bonding/antibonding at Γ, the van Hove saddle point at M, and the degenerate Dirac point at K.
+
+### Changed
+- `TB.ipynb` now requires `pyphyschemtools` ≥ 0.13.1, for `plot_kmesh`, the accompanying fix to `MK` (Monkhorst-Pack mesh construction for non-orthogonal reciprocal lattices, such as graphene's), `plot_bloch_wavefunctions_stack()` used in the new §F.5 Bloch-function plots, and the updated version of `plot_kdosMP`, that takes the number of electrons (`n_electrons`) to locate the Fermi level $E_F$ and shade the occupied valence band accordingly.
+
 ## **2026.12.14 [2.9.0]** "Autoencoders"
 
 ### Added
